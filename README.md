@@ -23,8 +23,8 @@
 | Feature | Description | Status |
 | :--- | :--- | :---: |
 | **Full-Stack Foundation** | React (Vite) ↔ Spring Boot REST API with CORS & health check | ✅ Done |
-| **Database Layer** | MariaDB/MySQL schema via Spring Data JPA / Hibernate (`Cafe`, `User`, `Favorite`, `Review`) | 🚧 Next |
-| **Smart Filtering** | Filter cafés by Wi-Fi, power outlets, noise level, and seating capacity | 📋 Planned |
+| **Database Layer** | MariaDB/MySQL schema via Spring Data JPA / Hibernate (`Cafe`, `User`, `Favorite`, `Review`) | ✅ Done |
+| **Smart Filtering** | Filter cafés by Wi-Fi, power outlets, noise level, and seating capacity | 🚧 Next  |
 | **Geo-Search & Maps** | Location-based nearby search (Haversine formula) rendered on Google Maps | 📋 Planned |
 | **Auth & Favorites** | Firebase Authentication with saved favorite cafés and user reviews | 📋 Planned |
 
