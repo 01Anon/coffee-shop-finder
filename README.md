@@ -17,6 +17,18 @@
 </div>
 
 ---
+## 📖 About the Project
+
+**Coffee Shop Finder** is a full-stack web application designed for students, developers, and remote workers looking for productive spots to work or study. Instead of scrolling through generic restaurant listings, users can discover nearby cafés based on what actually matters for getting work done—**Wi-Fi availability, power outlet access, noise level, and seating capacity**.
+
+The project is built from the ground up with a clean separation between a **React (Vite)** single-page frontend and a **Java 21 / Spring Boot** REST API backed by **MariaDB** via Spring Data JPA / Hibernate. Every milestone—from initial database setup and CORS-verified health checks to JPA schema modeling and geo-search—is structured for scalability, clean Git history, and zero leaked secrets.
+
+### Key Architectural Highlights
+* **Decoupled Full-Stack Architecture:** Separate `frontend/` (port `5173`) and `backend/` (port `8080`) modules communicating over REST/JSON with explicit CORS configuration.
+* **Relational Data Model:** Four normalized JPA entities (`Cafe`, `User`, `Favorite`, `Review`) auto-managed via Hibernate with enum-backed café attributes (`PowerOutlets`, `NoiseLevel`, `SeatingCapacity`) and unique `(user_id, cafe_id)` constraints on favorites.
+* **External Auth Ready:** The `User` entity maps directly to `firebase_uid` so authentication stays offloaded to Firebase Auth while application data remains in MariaDB.
+* **Security by Default:** Local credentials (`application.properties`, `.env`, and Firebase service account keys) are strictly excluded via `.gitignore`.
+* **Next Up:** Spring Data repositories, Haversine formula–based nearby café discovery, Google Maps integration, and user reviews/favorites endpoints.
 
 ## ✨ Features & Roadmap
 
