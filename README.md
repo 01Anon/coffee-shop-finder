@@ -32,13 +32,16 @@ The project is built from the ground up with a clean separation between a **Reac
 
 ## ✨ Features & Roadmap
 
-| Feature | Description | Status |
-| :--- | :--- | :---: |
-| **Full-Stack Foundation** | React (Vite) ↔ Spring Boot REST API with CORS & health check | ✅ Done |
-| **Database Layer** | MariaDB/MySQL schema via Spring Data JPA / Hibernate (`Cafe`, `User`, `Favorite`, `Review`) | ✅ Done |
-| **Smart Filtering** | Filter cafés by Wi-Fi, power outlets, noise level, and seating capacity | 🚧 Next  |
-| **Geo-Search & Maps** | Location-based nearby search (Haversine formula) rendered on Google Maps | 📋 Planned |
-| **Auth & Favorites** | Firebase Authentication with saved favorite cafés and user reviews | 📋 Planned |
+## Feature Roadmap
+
+| Feature | Status | Details |
+| :--- | :--- | :--- |
+| Project Setup & Schema | Done | Spring Boot 4 / Java 21, MariaDB, 4 normalized JPA entities (`Cafe`, `User`, `Favorite`, `Review`) |
+| Repositories & Haversine Search | Done | Spring Data JPA layer + native SQL Haversine distance query clamped with `LEAST`/`GREATEST` (PR #1) |
+| `CafeController` & Data Seeding | Done | `GET /api/cafes`, `GET /api/cafes/{id}`, `GET /api/cafes/nearby`, plus `DataSeeder` with 5 sample cafés (PR #4) |
+| Attribute Filters | Planned | Filter nearby cafés by Wi-Fi, power outlets, noise level, and seating capacity |
+| React (Vite) Frontend | Planned | Interactive map + café cards connected to the Spring Boot REST API |
+| Firebase Auth, Favorites & Reviews | Planned | Token verification, user favorites toggle, and 1–5 star café reviews |
 
 ---
 
@@ -64,11 +67,17 @@ coffee-shop-finder/
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Verifies backend connectivity and server status |
-
-*(More endpoints for cafés, search filters, favorites, and reviews will be added as development progresses.)*
+| `GET` | `/api/cafes` | Returns all seeded cafés |
+| `GET` | `/api/cafes/{id}` | Returns a single café by ID (`404` if not found) |
+| `GET` | `/api/cafes/nearby?lat={lat}&lng={lng}&radiusKm={km}` | Returns cafés within `radiusKm` (default `5.0` km) sorted closest-first via Haversine distance |
 
 ---
+
+### Sample Test (Akurdi / Pune)
+```text
+http://localhost:8080/api/cafes/nearby?lat=18.6505&lng=73.7786&radiusKm=5
+
+```
 
 ## 🚀 Getting Started
 
