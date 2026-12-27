@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.cafefinder.backend.entity.Favorite;
 
 @Repository
-public interface FavouriteRepository extends JpaRepository<Favorite, Long> {
+public interface FavoriteRepository extends JpaRepository<Favorite, Long> {
     List<Favorite> findByUserId(Long userId);
     Optional<Favorite> findByUserIdAndCafeId(Long userId, Long cafeId);
     boolean existsByUserIdAndCafeId(Long userId, Long cafeId);
