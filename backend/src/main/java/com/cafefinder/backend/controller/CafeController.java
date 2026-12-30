@@ -30,12 +30,29 @@ public class CafeController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Cafe> getCafeById(@PathVariable Long id) {
-        return cafeRepository.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        return cafeRepository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/nearby")
-    public List<Cafe> getNearbyCafes(@RequestParam double lat, @RequestParam double lng, @RequestParam(defaultValue="5.0") double radiusKm) {
-        return cafeRepository.findNearbyCafes(lat, lng, radiusKm);
+    public List<Cafe> getNearbyCafes(
+            @RequestParam double lat,
+            @RequestParam double lng,
+            @RequestParam(defaultValue = "5.0") double radiusKm,
+            @RequestParam(required = false) Boolean hasWifi,
+            @RequestParam(required = false) Cafe.PowerOutlets powerOutlets,
+            @RequestParam(required = false) Cafe.NoiseLevel noiseLevel,
+            @RequestParam(required = false) Cafe.SeatingCapacity seatingCapacity
+    ) {
+        return cafeRepository.findNearbyCafesWithFilters(
+                lat,
+                lng,
+                radiusKm,
+                hasWifi,
+                powerOutlets != null ? powerOutlets.name() : null,
+                noiseLevel != null ? noiseLevel.name() : null,
+                seatingCapacity != null ? seatingCapacity.name() : null
+        );
     }
 }
-
